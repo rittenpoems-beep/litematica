@@ -68,6 +68,7 @@ public class DataManager implements IDirectoryCache
     private static boolean hasServuxServer;
     private static long clientTickStart;
     private boolean hasIntegratedServer = false;
+    private boolean carpetAccuratePlacement;
     private boolean sandboxWarning;
 
     private final SelectionManager selectionManager = new SelectionManager();
@@ -91,6 +92,7 @@ public class DataManager implements IDirectoryCache
         {
             Litematica.debugLog("DataManager#reset() - log-out");
             this.hasIntegratedServer = false;
+            this.carpetAccuratePlacement = false;
             this.toolItemComponents = null;
             this.sandboxWarning = false;
         }
@@ -165,6 +167,16 @@ public class DataManager implements IDirectoryCache
     public static boolean hasServuxServer()
     {
         return hasServuxServer;
+    }
+
+    public void setCarpetAccuratePlacement(boolean enabled)
+    {
+        this.carpetAccuratePlacement = enabled;
+    }
+
+    public boolean hasCarpetAccuratePlacement()
+    {
+        return this.carpetAccuratePlacement;
     }
 
     public boolean hasIntegratedServer() { return this.hasIntegratedServer; }
